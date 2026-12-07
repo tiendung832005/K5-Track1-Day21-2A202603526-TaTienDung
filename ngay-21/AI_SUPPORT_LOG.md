@@ -1,7 +1,9 @@
 # Nhật ký hỗ trợ AI
 
-Ghi rõ việc AI làm, bạn làm và bạn đã kiểm lại thế nào. Xem [hướng dẫn nộp bài](../docs/08-submission.md).
-
 | Việc | AI làm gì? | Bạn làm gì? | Đã kiểm lại và sửa thế nào? |
 |---|---|---|---|
-| <!-- Điền --> | | | |
+| **Bước 1 · Định nghĩa task** (`1-task.md`) | Đề xuất cấu trúc bảng input, output, ràng buộc và 6 ca biên từ đặc tả Bài A. | Rà soát đối chiếu với đặc tả gốc (`docs/02-example.md`) và định dạng theo template repo. | Kiểm tra đủ 9 trường đầu ra, điều kiện để trống và mốc ngày `2026-12-07`. |
+| **Bước 2 · Dựng dataset** (`2-dataset.csv`) | Sinh 24 ca thuộc 6 nhóm kèm ground truth và rationale. | Tự giải từng ca, sửa 3 ca (`A12, A13, A19`), soát chéo 5 ca và bổ sung 2 ca v1.1 (`A25, A26`). | Chạy `py scripts/kiem_dataset.py` đạt `Dataset hợp lệ`; ghi nhật ký sửa vào `2-dataset-review.md`. |
+| **Bước 3 · Rubric & Judge** (`3-rubric.md`, `judge.md`) | Đề xuất thang điểm 0–2, phương pháp chấm và prompt Giám khảo. | Tự vibe check 5 ca, chốt ngưỡng Quality bar bằng số, luật Ship/Iterate/Revert và commit trước khi chạy v1. | Kiểm tra tính quan sát được của từng mức điểm, tách riêng lỗi nghiêm trọng, kiểm `git log` trước khi chạy v1. |
+| **Bước 4 · Chạy v1 & phân tích** (`v1.csv`, `4-analysis.md`) | Chat App (Gemini Neon) sinh output v1; Chat Giám khảo chấm `reply`; Chat Trợ lý hỗ trợ tổng hợp bảng điểm và gom nhóm lỗi. | Chạy độc lập 3 cửa sổ chat (không rò đáp án), chạy `cham_ket_qua.py`, kiểm tay 5 dòng công thức và tự chấm tay 8 `reply` để hiệu chuẩn Judge. | Độ khớp tay vs Judge đạt 7/8 (vượt ngưỡng 6/8); đối chiếu tận mắt các ca hỏng trong 3 nhóm lỗi với `app-v1.md`. |
+| **Bước 5 · Sửa prompt v2 & quyết định** (`app-v2.md`, `v2.csv`, `5-decision.md`) | Đề xuất `app-v2.md` nhắm đúng 3 nhóm lỗi gốc; Chat App (Gemini Neon) chạy lại 24 ca; Judge chấm lại `reply`. | Mở chat mới cùng model để chạy v2, đối chiếu kết quả v1 vs v2 bằng `cham_ket_qua.py` và ra quyết định **Ship** theo đúng luật đã commit. | Kiểm tra đủ 24/24 ca, 0 regression, 0 critical failure; thêm 2 ca mới (`A25, A26`) cho dataset v1.1. |

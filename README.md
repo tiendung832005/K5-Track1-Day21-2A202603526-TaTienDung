@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Tạ Tiến Dũng
+- Mã học viên: 2A202603526
+- Bài đã chọn: A
+- Công cụ và model dùng cho Chat App v1 và v2: Gemini (model Neon)
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: Đúng 8/8 trường đạt 10/24 (41,7%), điểm `reply` trung bình 1,75/2,00 (3 ca điểm 0 ở nhóm nặng), 0 lỗi nghiêm trọng — chưa qua Quality bar.
+- Kết quả v2: Đúng 8/8 trường đạt 24/24 (100,0%), điểm `reply` trung bình 2,00/2,00 (0 ca điểm 0), 0 lỗi nghiêm trọng, 0 ca thụt lùi (cải thiện toàn bộ 14 ca lỗi).
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship** — v2 vượt mọi ngưỡng Quality bar (100% ≥ 85%, `reply` TB 2,00 ≥ 1,50, 0 critical failure) và có 0 ca thụt lùi ở nhóm nặng (`adversarial`, `ambiguous`, `failure_prone`).
